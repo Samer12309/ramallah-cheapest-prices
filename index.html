@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="أرخص أسعار وعروض محلات رام الله والبيرة اليوم، مع مقارنة أفضل الأسعار بين 15 محلاً." />
+    <meta name="description" content="أرخص أسعار وعروض محلات رام الله والبيرة اليوم، مع مقارنة أفضل الأسعار بين 15 محلاً وسلة تحسب أي محل أرخص لمجموع مشترياتك." />
     <link rel="icon" href="data:," />
     <title>أرخص أسعار رام الله</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -157,6 +157,199 @@
         transition: background .15s ease, color .15s ease;
       }
       .toggle button[aria-pressed="true"] { background: var(--green); color: #fff; box-shadow: var(--shadow); }
+
+      /* ---------- Basket: cheapest total ---------- */
+      .basket-jump {
+        display: inline-flex; align-items: center; gap: .45rem;
+        padding: .32rem .95rem; border-radius: 999px; min-height: 2.25rem;
+        border: 1px solid var(--amber); background: var(--amber);
+        color: #3a2403; font-size: .9rem; font-weight: 900; text-decoration: none;
+        transition: background .15s ease, color .15s ease;
+      }
+      .basket-jump:hover { background: #fff; border-color: #fff; }
+      .basket {
+        margin-bottom: 1rem; scroll-margin-top: 1rem;
+        border: 1px solid var(--border); border-radius: 1.5rem;
+        background: var(--surface); box-shadow: var(--shadow-lg); overflow: hidden;
+      }
+      .bk-head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .8rem;
+        padding: 1.1rem 1.25rem .9rem;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--green-2) 10%, var(--surface)), var(--surface));
+      }
+      .bk-head .sec-icon { --cat: var(--green-2); }
+      .bk-head h2 { font-size: 1.45rem; font-weight: 900; line-height: 1.25; }
+      .bk-head .bk-sub { color: var(--dim); font-weight: 700; font-size: .95rem; }
+      .bk-count {
+        padding: .15rem .75rem; border-radius: 999px;
+        background: var(--amber-tint); color: var(--amber-ink);
+        font-size: .85rem; font-weight: 900; white-space: nowrap;
+      }
+      .bk-clear {
+        margin-inline-start: auto; padding: .45rem 1rem; min-height: 2.5rem; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--dim); font-weight: 800;
+      }
+      .bk-clear:hover { color: var(--tag); border-color: var(--tag); }
+      .bk-grid { display: grid; gap: 1.2rem; padding: .4rem 1.25rem 1.25rem; align-items: start; }
+      @media (min-width: 56rem) {
+        .bk-grid { grid-template-columns: 1.02fr .98fr; }
+      }
+      .bk-input-wrap { position: relative; }
+      .bk-input-wrap .ic {
+        position: absolute; inset-inline-start: .95rem; top: 1.55rem; translate: 0 -50%;
+        width: 1.3rem; height: 1.3rem; color: var(--dim); pointer-events: none; z-index: 2;
+      }
+      .bk-input-wrap input {
+        width: 100%; height: 3.1rem; padding-inline: 2.9rem 1rem;
+        border: 2px solid var(--border); border-radius: .9rem;
+        background: var(--surface-2); color: var(--text); font-size: 1.02rem; font-weight: 700;
+      }
+      .bk-input-wrap input::placeholder { color: var(--dim); font-weight: 400; }
+      .bk-input-wrap input:focus { outline: none; border-color: var(--green-2); background: var(--surface); }
+      .bk-suggest {
+        position: absolute; z-index: 60; top: calc(100% + .4rem); inset-inline: 0;
+        max-height: 21rem; overflow-y: auto;
+        border: 1px solid var(--border); border-radius: 1rem;
+        background: var(--surface); box-shadow: var(--shadow-lg); padding: .35rem;
+      }
+      .bk-suggest[hidden] { display: none; }
+      .bk-suggest button {
+        display: flex; align-items: center; gap: .65rem; width: 100%;
+        padding: .6rem .7rem; min-height: 2.9rem; border: 0; border-radius: .75rem;
+        background: transparent; color: var(--text); text-align: start;
+      }
+      .bk-suggest button:hover, .bk-suggest button:focus-visible { background: var(--surface-2); }
+      .bk-suggest .sg-main { flex: 1; min-width: 0; }
+      .bk-suggest .sg-name { display: block; font-weight: 800; line-height: 1.35; }
+      .bk-suggest .sg-meta { display: block; font-size: .82rem; color: var(--dim); font-weight: 700; }
+      .bk-suggest .sg-price {
+        flex-shrink: 0; font-family: "Cairo", sans-serif; font-weight: 900; color: var(--price);
+        font-size: 1.05rem; white-space: nowrap;
+      }
+      .bk-suggest .sg-price small { font-size: .72rem; color: var(--dim); font-weight: 800; }
+      .bk-suggest .sg-free { color: var(--amber-ink); font-weight: 800; }
+      .bk-suggest .sg-none { padding: .7rem; color: var(--dim); font-weight: 700; }
+      .bk-hint { margin-top: .55rem; font-size: .88rem; color: var(--dim); font-weight: 700; }
+      .bk-empty {
+        margin-top: .9rem; padding: 1.1rem; border-radius: 1.1rem;
+        border: 1.5px dashed var(--border); background: var(--surface-2);
+        color: var(--dim); font-weight: 700;
+      }
+      .bk-empty .bk-quick { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+      .bk-empty .bk-quick button {
+        padding: .4rem .9rem; min-height: 2.4rem; border-radius: 999px;
+        border: 1.5px solid var(--border); background: var(--surface);
+        color: var(--text); font-weight: 800; font-size: .92rem;
+      }
+      .bk-empty .bk-quick button:hover { border-color: var(--green-2); color: var(--green-2); }
+      .bk-lines { display: grid; gap: .55rem; margin-top: .9rem; }
+      .bk-line {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem;
+        padding: .7rem .85rem; border-radius: 1rem;
+        border: 1px solid var(--border); background: var(--surface-2);
+      }
+      .bk-line.unavailable { border-style: dashed; background: var(--amber-tint); }
+      .bk-line .ln-main { flex: 1 1 10rem; min-width: 0; }
+      .bk-line .ln-name { font-family: "Cairo", sans-serif; font-weight: 800; line-height: 1.35; }
+      .bk-line .ln-meta { font-size: .83rem; color: var(--dim); font-weight: 700; }
+      .bk-line.unavailable .ln-meta { color: var(--amber-ink); }
+      .bk-qty { display: inline-flex; align-items: center; gap: .3rem; }
+      .bk-qty button {
+        width: 2.3rem; height: 2.3rem; border-radius: .7rem;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--green-2); font-family: "Cairo", sans-serif; font-size: 1.15rem; font-weight: 900;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .bk-qty button:hover { border-color: var(--green-2); }
+      .bk-qty input {
+        width: 3.6rem; height: 2.3rem; text-align: center;
+        border: 1px solid var(--border); border-radius: .7rem;
+        background: var(--surface); color: var(--text);
+        font-family: "Cairo", sans-serif; font-weight: 900; font-size: 1rem;
+      }
+      .bk-qty .bk-unit { font-size: .85rem; font-weight: 800; color: var(--dim); min-width: 2.2rem; }
+      .bk-line .ln-total {
+        font-family: "Cairo", sans-serif; font-weight: 900; color: var(--price);
+        font-size: 1.1rem; white-space: nowrap; min-width: 4.6rem; text-align: left;
+      }
+      .bk-line .ln-total small { display: block; font-size: .7rem; color: var(--dim); font-weight: 800; }
+      .bk-remove {
+        width: 2.3rem; height: 2.3rem; border-radius: .7rem; border: 0;
+        background: transparent; color: var(--dim);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .bk-remove:hover { color: var(--tag); background: color-mix(in srgb, var(--tag) 10%, transparent); }
+      .bk-remove .ic { width: 1.2rem; height: 1.2rem; }
+      .bk-verdict {
+        border-radius: 1.15rem; padding: 1rem 1.15rem; color: #f2f8f0;
+        background:
+          radial-gradient(circle, rgba(255, 255, 255, .08) 1px, transparent 1.4px) 0 0 / 18px 18px,
+          linear-gradient(120deg, #0a3d24, var(--green) 60%, #176b40);
+      }
+      .bk-verdict .v-label { font-size: .9rem; font-weight: 800; color: rgba(242, 248, 240, .85); display: flex; align-items: center; gap: .45rem; }
+      .bk-verdict .v-main { margin-top: .25rem; font-family: "Cairo", sans-serif; font-size: 1.35rem; font-weight: 900; line-height: 1.35; }
+      .bk-verdict .v-main .v-price { color: var(--amber); font-size: 1.7rem; white-space: nowrap; }
+      .bk-verdict .v-note { margin-top: .3rem; font-weight: 700; color: rgba(242, 248, 240, .9); font-size: .95rem; }
+      .bk-shops { display: grid; gap: .5rem; margin-top: .8rem; }
+      .bk-shop { border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); overflow: hidden; }
+      .bk-shop.is-cheapest { border-color: color-mix(in srgb, var(--amber) 75%, var(--border)); background: color-mix(in srgb, var(--amber) 7%, var(--surface)); }
+      .bk-shop > summary {
+        cursor: pointer; list-style: none;
+        display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem;
+        padding: .7rem .9rem; min-height: 3rem;
+      }
+      .bk-shop > summary::-webkit-details-marker { display: none; }
+      .bk-shop > summary:hover { background: var(--surface-2); }
+      .bk-shop .sh-name { font-weight: 900; display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+      .bk-shop .sh-diff { font-size: .82rem; font-weight: 800; color: var(--dim); }
+      .bk-shop .sh-total {
+        margin-inline-start: auto; font-family: "Cairo", sans-serif;
+        font-size: 1.3rem; font-weight: 900; color: var(--price); white-space: nowrap;
+      }
+      .bk-shop .sh-total small { font-size: .72rem; color: var(--dim); font-weight: 800; }
+      .bk-shop .chev { color: var(--dim); font-weight: 900; transition: rotate .15s ease; }
+      .bk-shop[open ] .chev { rotate: 180deg; }
+      .bk-detail { border-top: 1px dashed var(--border); padding: .55rem .9rem .8rem; display: grid; gap: .4rem; }
+      .bk-detail .d-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; font-weight: 700; }
+      .bk-detail .d-name { flex: 1 1 9rem; min-width: 0; }
+      .bk-detail .d-calc { color: var(--dim); font-size: .88rem; white-space: nowrap; }
+      .bk-detail .d-total { font-family: "Cairo", sans-serif; font-weight: 900; white-space: nowrap; min-width: 4.2rem; text-align: left; }
+      .bk-detail .d-pack { flex-basis: 100%; font-size: .82rem; color: var(--amber-ink); font-weight: 700; }
+      .bk-detail .d-row a { font-size: .85rem; font-weight: 800; text-decoration: none; }
+      .bk-detail .d-row a:hover { text-decoration: underline; }
+      .bk-split {
+        margin-top: .8rem; padding: .9rem 1.05rem; border-radius: 1.1rem;
+        border: 1.5px dashed color-mix(in srgb, var(--amber) 70%, transparent);
+        background: var(--amber-tint); font-weight: 700;
+      }
+      .bk-split .sp-main { font-family: "Cairo", sans-serif; font-weight: 900; font-size: 1.08rem; }
+      .bk-split .sp-main .sp-price { color: var(--price); font-size: 1.3rem; white-space: nowrap; }
+      .bk-split ul { list-style: none; padding: 0; margin-top: .5rem; display: grid; gap: .25rem; font-size: .92rem; }
+      .bk-warn {
+        margin-top: .8rem; padding: .8rem 1.05rem; border-radius: 1.1rem;
+        border: 1.5px dashed color-mix(in srgb, var(--tag) 55%, transparent);
+        background: color-mix(in srgb, var(--tag) 9%, var(--surface)); font-weight: 700;
+      }
+      .bk-note { margin-top: .7rem; font-size: .87rem; color: var(--dim); font-weight: 700; }
+      .bk-incomplete { margin-top: .9rem; }
+      .bk-incomplete > summary {
+        cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .5rem;
+        padding: .55rem 1.1rem; min-height: 2.7rem; border-radius: 999px;
+        border: 1.5px dashed var(--border); background: var(--surface);
+        font-weight: 800; color: var(--dim);
+      }
+      .bk-incomplete > summary::-webkit-details-marker { display: none; }
+      .bk-incomplete .bk-shops { margin-top: .7rem; }
+      .bk-shop .sh-missing { flex-basis: 100%; font-size: .88rem; color: var(--dim); font-weight: 700; }
+      .bk-shop .sh-missing strong { color: var(--tag); }
+      .bk-placeholder {
+        padding: 1.1rem; border-radius: 1.1rem; height: 100%;
+        border: 1.5px dashed var(--border); background: var(--surface-2);
+        color: var(--dim); font-weight: 700;
+        display: flex; flex-direction: column; gap: .4rem; justify-content: center;
+      }
+      .bk-placeholder .ph-title { font-family: "Cairo", sans-serif; font-weight: 900; color: var(--text); font-size: 1.05rem; }
 
       /* ---------- Deal of the day ---------- */
       .hero {
@@ -470,6 +663,12 @@
         .toggle button { flex: 1; }
         .amount { min-width: 3.8rem; }
         .amount .value { font-size: 1.35rem; }
+        .bk-line .ln-main { flex-basis: 100%; }
+        .bk-line .ln-total { margin-inline-start: auto; min-width: 0; flex: 0 1 4.4rem; }
+        .bk-line .ln-total small { white-space: normal; line-height: 1.35; }
+        .bk-qty input { width: 3.1rem; }
+        .bk-qty .bk-unit { min-width: 0; }
+        .bk-grid, .bk-head { padding-inline: 1rem; }
         .hero-in { padding: 1.25rem; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -478,7 +677,7 @@
         .card:hover, .offer-card:hover { transform: none; }
       }
       @media print {
-        .toolbar, #to-top, .suggest { display: none; }
+        .toolbar, #to-top, .suggest, .bk-input-wrap, .bk-hint, .bk-clear, .bk-qty button, .bk-remove, .bk-empty { display: none; }
         body { background: #fff; }
       }
     </style>
@@ -504,6 +703,10 @@
             <button type="button" data-suggest="زيت دوار">زيت دوار الشمس</button>
             <button type="button" data-suggest="لبنة">لبنة</button>
             <button type="button" data-suggest="بندورة">بندورة</button>
+            <a class="basket-jump" href="#basket">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4.5-5M19 8l-4.5-5"/><path d="M3.5 8h17l-1.6 11a2 2 0 0 1-2 1.7H7.1a2 2 0 0 1-2-1.7L3.5 8Z"/><path d="M8.5 12v4M12 12v4M15.5 12v4"/></svg>
+              سلتي: أرخص مجموع؟
+            </a>
           </div>
         </div>
         <figure class="mast-img">
@@ -514,6 +717,33 @@
     </header>
 
     <main class="wrap">
+      <section class="basket" id="basket" aria-labelledby="basket-title">
+        <div class="bk-head">
+          <span class="sec-icon" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4.5-5M19 8l-4.5-5"/><path d="M3.5 8h17l-1.6 11a2 2 0 0 1-2 1.7H7.1a2 2 0 0 1-2-1.7L3.5 8Z"/><path d="M8.5 12v4M12 12v4M15.5 12v4"/></svg>
+          </span>
+          <div>
+            <h2 id="basket-title">سلتي — وين أرخص مجموع؟</h2>
+            <p class="bk-sub">عبّي سلتك بالأصناف والكميات، ونحسب لك مجموعها بكل محل ونرتّب المحلات من الأرخص.</p>
+          </div>
+          <span class="bk-count" id="basket-count" hidden></span>
+          <button type="button" class="bk-clear" id="basket-clear" hidden>إفراغ السلة</button>
+        </div>
+        <div class="bk-grid">
+          <div>
+            <div class="bk-input-wrap" id="basket-input-wrap">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <input id="basket-input" type="search" placeholder="أضف صنفاً… برتقال، دجاج، أرز" autocomplete="off"
+                     aria-label="أضف صنفاً إلى السلة" aria-expanded="false" aria-controls="basket-suggest" />
+              <div class="bk-suggest" id="basket-suggest" role="listbox" aria-label="اقتراحات أصناف من عروض اليوم" hidden></div>
+            </div>
+            <p class="bk-hint">اكتب اسم الصنف واختره من الاقتراحات، وبعدها عدّل الكمية حسب وحدته. العروض المنتهية ما بتدخل بالحساب.</p>
+            <div id="basket-lines"></div>
+          </div>
+          <div id="basket-results" aria-live="polite"></div>
+        </div>
+      </section>
+
       <div class="toolbar" id="toolbar">
         <div class="search-box">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -777,6 +1007,458 @@
       });
 
       var state = { view: "category", category: "الكل", search: "", sort: "saving" };
+
+      /* ---------- Basket: cheapest total for a whole shopping list ----------
+         Items are productKey + unit, priced only from active offers (expired
+         offers never enter the calculation). A typed item with no active
+         offer can still sit in the basket, clearly marked out of the total. */
+      var bkCatalog = new Map();
+      active.forEach(function (offer) {
+        var id = offer.productKey + "|" + (offer.unitLabel || "");
+        var entry = bkCatalog.get(id);
+        if (!entry) {
+          entry = {
+            id: id, key: offer.productKey, unit: offer.unitLabel || "",
+            category: offer.category, offers: [], names: []
+          };
+          bkCatalog.set(id, entry);
+        }
+        entry.offers.push(offer);
+        if (entry.names.indexOf(offer.productName) === -1) entry.names.push(offer.productName);
+      });
+      bkCatalog.forEach(function (entry) {
+        entry.offers.sort(function (a, b) { return metric(a) - metric(b); });
+        entry.cheapest = entry.offers[0];
+        entry.name = entry.cheapest.productName;
+        entry.shopCount = new Set(entry.offers.map(function (o) { return o.shopSlug; })).size;
+        entry.cheapestShops = entry.offers
+          .filter(function (o) { return metric(o) === metric(entry.cheapest); })
+          .map(function (o) { return o.shopName; })
+          .filter(function (name, i, arr) { return arr.indexOf(name) === i; });
+        entry.searchText = normalizeArabic(entry.names.join(" ") + " " + entry.category);
+      });
+      var bkItems = [];
+      var bkOpenShops = new Set();
+      var bkIncompleteOpen = null;
+
+      function bkStep(unit) { return unit === "كيلو" || unit === "لتر" ? 0.5 : 1; }
+      function bkFmtQty(qty) {
+        return String(Math.round(qty * 100) / 100).replace(/\.0+$/, "").replace(/(\.\d)0$/, "$1");
+      }
+      function bkShopCountLabel(n) {
+        return n === 1 ? "محل واحد" : n === 2 ? "محلين" : n + " محلات";
+      }
+      function bkParseQty(value, unit) {
+        var text = String(value == null ? "" : value)
+          .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+          .replace(/[٫,]/g, ".").trim();
+        var qty = parseFloat(text);
+        if (!isFinite(qty) || qty <= 0) return null;
+        qty = bkStep(unit) === 1 ? Math.round(qty) : Math.round(qty * 4) / 4;
+        return Math.min(999, Math.max(bkStep(unit), qty));
+      }
+      function bkBestAtShop(entry, shopSlug) {
+        var best = null;
+        entry.offers.forEach(function (offer) {
+          if (offer.shopSlug === shopSlug && (!best || metric(offer) < metric(best))) best = offer;
+        });
+        return best;
+      }
+
+      var bkInput = document.getElementById("basket-input");
+      var bkSuggest = document.getElementById("basket-suggest");
+      var bkLinesEl = document.getElementById("basket-lines");
+      var bkResultsEl = document.getElementById("basket-results");
+      var bkCountEl = document.getElementById("basket-count");
+      var bkClearBtn = document.getElementById("basket-clear");
+
+      function bkHideSuggest() {
+        bkSuggest.hidden = true;
+        bkSuggest.innerHTML = "";
+        bkInput.setAttribute("aria-expanded", "false");
+      }
+      function bkRenderSuggest() {
+        var query = normalizeArabic(bkInput.value);
+        if (!query) { bkHideSuggest(); return; }
+        var matches = [];
+        bkCatalog.forEach(function (entry) {
+          if (entry.searchText.indexOf(query) !== -1) matches.push(entry);
+        });
+        matches.sort(function (a, b) {
+          var aStart = normalizeArabic(a.name).indexOf(query) === 0 ? 0 : 1;
+          var bStart = normalizeArabic(b.name).indexOf(query) === 0 ? 0 : 1;
+          if (aStart !== bStart) return aStart - bStart;
+          if (b.shopCount !== a.shopCount) return b.shopCount - a.shopCount;
+          return metric(a.cheapest) - metric(b.cheapest);
+        });
+        matches = matches.slice(0, 8);
+        var html = "";
+        if (matches.length === 0) {
+          html += '<p class="sg-none">ما في عروض سارية مطابقة لـ«' + esc(bkInput.value.trim()) + "» اليوم.</p>";
+        } else {
+          html += matches.map(function (entry) {
+            return '<button type="button" role="option" data-bk-add="' + esc(entry.id) + '">' +
+              '<span class="cat-chip" style="--cat:' + catMeta(entry.category).color + '">' +
+              icon(catMeta(entry.category).icon) + "</span>" +
+              '<span class="sg-main"><span class="sg-name">' + esc(entry.name) + "</span>" +
+              '<span class="sg-meta">' + esc(entry.category) + " · أرخصه عند " +
+              esc(entry.cheapestShops.join(" و")) + " · متوفر عند " + bkShopCountLabel(entry.shopCount) +
+              "</span></span>" +
+              '<span class="sg-price">' + fmtMoney(metric(entry.cheapest)) +
+              "<small> شيكل " + esc(perUnit(entry.unit || "وحدة")) + "</small></span></button>";
+          }).join("");
+        }
+        var exact = matches.some(function (entry) {
+          return entry.names.some(function (name) { return normalizeArabic(name) === query; });
+        });
+        if (!exact && bkInput.value.trim().length >= 2) {
+          html += '<button type="button" role="option" data-bk-free="1">' +
+            '<span class="sg-main"><span class="sg-name sg-free">أضف «' + esc(bkInput.value.trim()) +
+            '» حتى لو غير متوفر</span>' +
+            '<span class="sg-meta">بيظهر بالسلة مع تنبيه وبيضل خارج الحساب لحد ما يتوفر بعروض اليوم</span></span></button>';
+        }
+        bkSuggest.innerHTML = html;
+        bkSuggest.hidden = false;
+        bkInput.setAttribute("aria-expanded", "true");
+      }
+
+      function bkAddItem(id) {
+        var entry = bkCatalog.get(id);
+        if (!entry) return;
+        var existing = bkItems.find(function (item) { return item.id === id; });
+        if (existing) {
+          existing.qty = Math.min(999, existing.qty + bkStep(entry.unit));
+        } else {
+          bkItems.push({
+            id: id, name: entry.name, unit: entry.unit, category: entry.category,
+            qty: 1, available: true
+          });
+        }
+        bkInput.value = "";
+        bkHideSuggest();
+        bkRender();
+        bkInput.focus();
+      }
+      function bkAddFree(rawName) {
+        var name = String(rawName || "").trim();
+        if (name.length < 2) return;
+        var id = "free:" + normalizeArabic(name);
+        if (!bkItems.some(function (item) { return item.id === id; })) {
+          bkItems.push({ id: id, name: name, unit: "حبة", category: "", qty: 1, available: false });
+        }
+        bkInput.value = "";
+        bkHideSuggest();
+        bkRender();
+        bkInput.focus();
+      }
+
+      function bkLinesHtml() {
+        if (bkItems.length === 0) {
+          var quick = [];
+          bkCatalog.forEach(function (entry) { if (entry.shopCount >= 2) quick.push(entry); });
+          quick.sort(function (a, b) {
+            if (b.shopCount !== a.shopCount) return b.shopCount - a.shopCount;
+            return a.name.localeCompare(b.name, "ar");
+          });
+          var html = '<div class="bk-empty"><p>سلتك فاضية لسه. أضف أول صنف من فوق، وكل ما زادت الأصناف صارت المقارنة أوضح.</p>';
+          if (quick.length > 0) {
+            html += '<div class="bk-quick"><span>جرّب بسرعة:</span>' +
+              quick.slice(0, 5).map(function (entry) {
+                return '<button type="button" data-bk-add="' + esc(entry.id) + '">+ ' + esc(entry.name) + "</button>";
+              }).join("") + "</div>";
+          }
+          return html + "</div>";
+        }
+        return '<div class="bk-lines">' + bkItems.map(function (item) {
+          var entry = item.available ? bkCatalog.get(item.id) : null;
+          var meta, total;
+          if (entry) {
+            meta = "أرخص سعر " + fmtMoney(metric(entry.cheapest)) + " شيكل " +
+              perUnit(entry.unit || "وحدة") + " عند " + entry.cheapestShops.join(" و") +
+              " · متوفر عند " + bkShopCountLabel(entry.shopCount);
+            total = fmtMoney(Math.round(metric(entry.cheapest) * item.qty)) +
+              "<small>شيكل · أرخص مجموع للصنف</small>";
+          } else {
+            meta = "لا عروض سارية له اليوم — خارج الحساب";
+            total = "—<small>خارج الحساب</small>";
+          }
+          return '<div class="bk-line' + (entry ? "" : " unavailable") + '">' +
+            '<div class="ln-main"><p class="ln-name">' + esc(item.name) + "</p>" +
+            '<p class="ln-meta">' + esc(meta) + "</p></div>" +
+            '<div class="bk-qty">' +
+            '<button type="button" data-bk-step="-1" data-bk-id="' + esc(item.id) +
+            '" aria-label="إنقاص كمية ' + esc(item.name) + '">−</button>' +
+            '<input class="bk-qty-input" data-bk-id="' + esc(item.id) + '" type="text" inputmode="decimal" ' +
+            'value="' + bkFmtQty(item.qty) + '" aria-label="كمية ' + esc(item.name) + '" />' +
+            '<button type="button" data-bk-step="1" data-bk-id="' + esc(item.id) +
+            '" aria-label="زيادة كمية ' + esc(item.name) + '">+</button>' +
+            '<span class="bk-unit">' + esc(item.unit || "وحدة") + "</span></div>" +
+            '<p class="ln-total">' + total + "</p>" +
+            '<button type="button" class="bk-remove" data-bk-remove="' + esc(item.id) +
+            '" aria-label="حذف ' + esc(item.name) + ' من السلة">' +
+            icon('<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>') +
+            "</button></div>";
+        }).join("") + "</div>";
+      }
+
+      function bkDetailHtml(row, availableItems) {
+        return '<div class="bk-detail">' + availableItems.map(function (item, i) {
+          var offer = row.offers[i];
+          if (!offer) {
+            return '<div class="d-row"><span class="d-name">' + esc(item.name) +
+              '</span><span class="d-calc">غير متوفر عند هذا المحل</span>' +
+              '<span class="d-total">—</span></div>';
+          }
+          var pack = offer.packLabel && offer.unitPriceAgorot != null &&
+            offer.unitPriceAgorot !== offer.priceAgorot
+            ? '<span class="d-pack">صيغة العرض: ' + esc(offer.packLabel) + " بـ" +
+              fmtMoney(offer.priceAgorot) + " شيكل</span>"
+            : "";
+          return '<div class="d-row"><span class="d-name">' + esc(offer.productName) + "</span>" +
+            '<span class="d-calc">' + bkFmtQty(item.qty) + " " + esc(item.unit || "وحدة") + " × " +
+            fmtMoney(metric(offer)) + " شيكل</span>" +
+            '<a href="' + esc(offer.sourceUrl) + '" target="_blank" rel="noreferrer">المنشور ' + ICONS.ext + "</a>" +
+            '<span class="d-total">' + fmtMoney(Math.round(metric(offer) * item.qty)) + " شيكل</span>" +
+            pack + "</div>";
+        }).join("") + "</div>";
+      }
+
+      function bkShopRowHtml(row, availableItems, rank, minTotal) {
+        var isCheapest = row.complete && row.total === minTotal;
+        var medal = row.complete && rank != null && rank <= 3
+          ? '<span class="medal r' + rank + '" role="img" aria-label="' +
+            (rank === 1 ? "أرخص مجموع" : rank === 2 ? "ثاني أرخص مجموع" : "ثالث أرخص مجموع") + '">' + rank + "</span>"
+          : '<span class="sdot" style="background:' + shopColor(row.shop.slug) + '" aria-hidden="true"></span>';
+        var diff = row.complete && row.total > minTotal
+          ? '<span class="sh-diff">أغلى بـ' + fmtMoney(row.total - minTotal) + " شيكل من الأرخص</span>"
+          : "";
+        var missing = !row.complete
+          ? '<span class="sh-missing">متوفر عنده ' + row.availableCount + " من " + availableItems.length +
+            " · <strong>ناقص:</strong> " + esc(row.missingNames.join("، ")) + "</span>"
+          : "";
+        var totalLabel = row.availableCount > 0
+          ? fmtMoney(row.total) + "<small> شيكل" + (row.complete ? "" : " للمتوفر") + "</small>"
+          : "—";
+        return '<details class="bk-shop' + (isCheapest ? " is-cheapest" : "") +
+          '" data-bk-shop="' + esc(row.shop.slug) + '"' +
+          (bkOpenShops.has(row.shop.slug) ? " open" : "") + "><summary>" + medal +
+          '<span class="sh-name">' + esc(row.shop.name) +
+          (isCheapest ? '<span class="badge-best">أرخص مجموع</span>' : "") + "</span>" + diff +
+          '<span class="sh-total">' + totalLabel + '</span><span class="chev" aria-hidden="true">▾</span>' +
+          missing + "</summary>" + bkDetailHtml(row, availableItems) + "</details>";
+      }
+
+      function bkResultsHtml() {
+        if (bkItems.length === 0) {
+          return '<div class="bk-placeholder"><p class="ph-title">النتيجة بتظهر هون</p>' +
+            "<p>أول ما تضيف أصناف، بنرتّب لك المحلات حسب مجموع السلة كاملة من الأرخص، " +
+            "مع تفصيل سعر كل صنف بكل محل، ومجموع توزيع الشراء على أرخص سعر لكل صنف لحاله.</p></div>";
+        }
+        var availableItems = bkItems.filter(function (item) {
+          return item.available && bkCatalog.has(item.id);
+        });
+        var unavailableItems = bkItems.filter(function (item) {
+          return !(item.available && bkCatalog.has(item.id));
+        });
+        var html = "";
+        if (unavailableItems.length > 0) {
+          html += '<div class="bk-warn">أصناف خارج الحساب لعدم توفرها بعروض اليوم: ' +
+            esc(unavailableItems.map(function (item) { return item.name; }).join("، ")) +
+            ". المجاميع تحت محسوبة على باقي السلة بس.</div>";
+        }
+        if (availableItems.length === 0) {
+          return html + '<div class="bk-placeholder" style="margin-top:.8rem">' +
+            '<p class="ph-title">ما في شي ينحسب لسه</p>' +
+            "<p>أضف صنفاً متوفراً بعروض اليوم عشان نقارن مجموع السلة بين المحلات.</p></div>";
+        }
+
+        var rows = SHOP_LIST.map(function (shop) {
+          var offers = availableItems.map(function (item) {
+            return bkBestAtShop(bkCatalog.get(item.id), shop.slug);
+          });
+          var total = 0, availableCount = 0, missingNames = [];
+          offers.forEach(function (offer, i) {
+            if (offer) {
+              total += Math.round(metric(offer) * availableItems[i].qty);
+              availableCount++;
+            } else {
+              missingNames.push(availableItems[i].name);
+            }
+          });
+          return {
+            shop: shop, offers: offers, total: total, availableCount: availableCount,
+            missingNames: missingNames, complete: missingNames.length === 0
+          };
+        });
+        var complete = rows.filter(function (r) { return r.complete; })
+          .sort(function (a, b) { return a.total - b.total || a.shop.name.localeCompare(b.shop.name, "ar"); });
+        var incomplete = rows.filter(function (r) { return !r.complete; })
+          .sort(function (a, b) {
+            if (a.missingNames.length !== b.missingNames.length) {
+              return a.missingNames.length - b.missingNames.length;
+            }
+            return a.total - b.total || a.shop.name.localeCompare(b.shop.name, "ar");
+          });
+
+        var splitTotal = 0;
+        var splitLines = availableItems.map(function (item) {
+          var entry = bkCatalog.get(item.id);
+          var lineTotal = Math.round(metric(entry.cheapest) * item.qty);
+          splitTotal += lineTotal;
+          return { item: item, entry: entry, lineTotal: lineTotal };
+        });
+
+        if (complete.length > 0) {
+          var minTotal = complete[0].total;
+          var maxTotal = complete[complete.length - 1].total;
+          var cheapestNames = complete
+            .filter(function (r) { return r.total === minTotal; })
+            .map(function (r) { return r.shop.name; });
+          html += '<div class="bk-verdict"><p class="v-label">' + ICONS.trophy +
+            " أرخص مجموع كامل لسلتك</p>" +
+            '<p class="v-main">عند ' + esc(cheapestNames.join(" و")) +
+            ' بـ<span class="v-price">' + fmtMoney(minTotal) + " شيكل</span></p>" +
+            (maxTotal > minTotal
+              ? '<p class="v-note">أوفر بـ' + fmtMoney(maxTotal - minTotal) +
+                " شيكل من أغلى محل عنده السلة كاملة (" + fmtMoney(maxTotal) + " شيكل).</p>"
+              : "") +
+            "</div>";
+          var distinctTotals = [];
+          complete.forEach(function (r) {
+            if (distinctTotals.indexOf(r.total) === -1) distinctTotals.push(r.total);
+          });
+          html += '<div class="bk-shops">' + complete.map(function (row) {
+            return bkShopRowHtml(row, availableItems, distinctTotals.indexOf(row.total) + 1, minTotal);
+          }).join("") + "</div>";
+        } else {
+          html += '<div class="bk-verdict"><p class="v-label">' + ICONS.basket +
+            " ما في محل واحد عنده سلتك كاملة</p>" +
+            '<p class="v-main">أرخص حل: وزّع الشراء بـ<span class="v-price">' +
+            fmtMoney(splitTotal) + " شيكل</span></p>" +
+            '<p class="v-note">وتحت بتلاقي كل محل وشو ناقصه من سلتك.</p></div>';
+        }
+
+        if (complete.length > 0) {
+          var saving = complete[0].total - splitTotal;
+          html += '<div class="bk-split"><p class="sp-main">لو وزّعت الشراء على أرخص سعر لكل صنف لحاله: ' +
+            '<span class="sp-price">' + fmtMoney(splitTotal) + " شيكل</span>" +
+            (saving > 0 ? " — أوفر بـ" + fmtMoney(saving) + " شيكل من أرخص محل واحد." : ".") +
+            "</p><ul>" + splitLines.map(function (line) {
+              return "<li>" + esc(line.item.name) + " (" + bkFmtQty(line.item.qty) + " " +
+                esc(line.item.unit || "وحدة") + ") — " + fmtMoney(line.lineTotal) +
+                " شيكل عند " + esc(line.entry.cheapestShops.join(" و")) + "</li>";
+            }).join("") + "</ul></div>";
+        }
+
+        if (incomplete.length > 0) {
+          var openIncomplete = bkIncompleteOpen != null ? bkIncompleteOpen : complete.length === 0;
+          html += '<details class="bk-incomplete" id="bk-incomplete"' + (openIncomplete ? " open" : "") +
+            "><summary>" + ICONS.store + " محلات ناقصها أصناف من سلتك (" + incomplete.length + ") ▾</summary>" +
+            '<div class="bk-shops">' + incomplete.map(function (row) {
+              return bkShopRowHtml(row, availableItems, null, null);
+            }).join("") + "</div></details>";
+        }
+
+        var hasBundlePrice = availableItems.some(function (item) {
+          return bkCatalog.get(item.id).offers.some(function (offer) {
+            return offer.packLabel && offer.unitPriceAgorot != null &&
+              offer.unitPriceAgorot !== offer.priceAgorot;
+          });
+        });
+        html += '<p class="bk-note">المجاميع محسوبة بأسعار العروض السارية المعروضة بالصفحة، وبسعر الوحدة كما هو مذكور بكل عرض.' +
+          (hasBundlePrice
+            ? " بعض الأسعار سعر وحدة داخل حزمة عرض (مثل ٣ كيلو بـ١٠ شيكل)، فافتح تفصيل المحل لتشوف صيغة العرض قبل ما تعتمد المجموع."
+            : "") + "</p>";
+        return html;
+      }
+
+      function bkRender() {
+        bkCountEl.hidden = bkItems.length === 0;
+        bkClearBtn.hidden = bkItems.length === 0;
+        bkCountEl.textContent = bkItems.length === 1 ? "صنف واحد" : bkItems.length + " أصناف";
+        bkLinesEl.innerHTML = bkLinesHtml();
+        bkResultsEl.innerHTML = bkResultsHtml();
+      }
+
+      bkInput.addEventListener("input", bkRenderSuggest);
+      bkInput.addEventListener("focus", function () { if (bkInput.value.trim()) bkRenderSuggest(); });
+      bkInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          var first = bkSuggest.querySelector("[data-bk-add]");
+          if (first) bkAddItem(first.dataset.bkAdd);
+          else bkAddFree(bkInput.value);
+        } else if (event.key === "ArrowDown") {
+          var firstBtn = bkSuggest.querySelector("button");
+          if (firstBtn && !bkSuggest.hidden) { event.preventDefault(); firstBtn.focus(); }
+        } else if (event.key === "Escape") {
+          bkHideSuggest();
+        }
+      });
+      document.getElementById("basket-input-wrap").addEventListener("focusout", function (event) {
+        if (!event.currentTarget.contains(event.relatedTarget)) bkHideSuggest();
+      });
+      bkSuggest.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        var buttons = Array.prototype.slice.call(bkSuggest.querySelectorAll("button"));
+        var index = buttons.indexOf(document.activeElement);
+        if (index === -1) return;
+        event.preventDefault();
+        var next = event.key === "ArrowDown" ? buttons[index + 1] : buttons[index - 1];
+        if (next) next.focus();
+        else if (event.key === "ArrowUp") bkInput.focus();
+      });
+      document.getElementById("basket").addEventListener("click", function (event) {
+        var summary = event.target.closest("summary");
+        if (summary) {
+          var shopDetails = summary.parentElement;
+          if (shopDetails.dataset && shopDetails.dataset.bkShop) {
+            if (shopDetails.open) bkOpenShops.delete(shopDetails.dataset.bkShop);
+            else bkOpenShops.add(shopDetails.dataset.bkShop);
+          }
+          if (shopDetails.id === "bk-incomplete") bkIncompleteOpen = !shopDetails.open;
+        }
+        var target = event.target.closest("button");
+        if (!target) return;
+        if (target.dataset.bkAdd) { bkAddItem(target.dataset.bkAdd); return; }
+        if (target.dataset.bkFree) { bkAddFree(bkInput.value); return; }
+        if (target.dataset.bkRemove) {
+          bkItems = bkItems.filter(function (item) { return item.id !== target.dataset.bkRemove; });
+          bkRender();
+          bkInput.focus();
+          return;
+        }
+        if (target.dataset.bkStep) {
+          var item = bkItems.find(function (i) { return i.id === target.dataset.bkId; });
+          if (!item) return;
+          var step = bkStep(item.unit) * Number(target.dataset.bkStep);
+          item.qty = Math.min(999, Math.max(bkStep(item.unit),
+            Math.round((item.qty + step) * 100) / 100));
+          bkRender();
+          var again = Array.prototype.slice.call(
+            bkLinesEl.querySelectorAll("[data-bk-step]")
+          ).find(function (btn) {
+            return btn.dataset.bkId === item.id && btn.dataset.bkStep === target.dataset.bkStep;
+          });
+          if (again) again.focus();
+        }
+      });
+      bkLinesEl.addEventListener("change", function (event) {
+        if (!event.target.classList.contains("bk-qty-input")) return;
+        var item = bkItems.find(function (i) { return i.id === event.target.dataset.bkId; });
+        if (!item) return;
+        var qty = bkParseQty(event.target.value, item.unit);
+        if (qty != null) item.qty = qty;
+        bkRender();
+      });
+      bkClearBtn.addEventListener("click", function () {
+        bkItems = [];
+        bkOpenShops.clear();
+        bkIncompleteOpen = null;
+        bkRender();
+        bkInput.focus();
+      });
+      bkRender();
 
       function perLine(offer) {
         if (offer.unitPriceAgorot != null) {
